@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,9 +25,15 @@
       font-family: 'Orbitron', sans-serif;
       color: #7dff9a;
       position: relative;
+      transition: background 0.8s ease, color 0.8s ease;
     }
 
-    /* Fondo Doom animado */
+    body.secret-wars {
+      background: #080414;
+      color: #9bd6ff;
+    }
+
+    /* Fondo animado */
     .bg {
       position: fixed;
       inset: 0;
@@ -35,6 +42,14 @@
         radial-gradient(ellipse at 70% 80%, rgba(0, 60, 30, 0.35) 0%, transparent 45%),
         linear-gradient(160deg, #021a0c 0%, #041f10 40%, #010d07 100%);
       z-index: 0;
+      transition: background 1s ease;
+    }
+
+    body.secret-wars .bg {
+      background:
+        radial-gradient(ellipse at 25% 25%, rgba(110, 35, 190, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 75%, rgba(15, 110, 210, 0.4) 0%, transparent 50%),
+        linear-gradient(160deg, #0d0624 0%, #160933 45%, #050814 100%);
     }
 
     .bg::before {
@@ -53,12 +68,23 @@
       pointer-events: none;
     }
 
+    body.secret-wars .bg::before {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(120, 190, 255, 0.04) 2px,
+          rgba(120, 190, 255, 0.04) 4px
+        );
+    }
+
     @keyframes scan {
       0% { transform: translateY(0); }
       100% { transform: translateY(40px); }
     }
 
-    /* Partículas verdes */
+    /* Partículas */
     .particles {
       position: fixed;
       inset: 0;
@@ -76,6 +102,12 @@
       box-shadow: 0 0 8px #00ff6a, 0 0 16px #00cc55;
       animation: float linear infinite;
       opacity: 0.6;
+      transition: background 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    body.secret-wars .particle {
+      background: #66d9ff;
+      box-shadow: 0 0 8px #66d9ff, 0 0 18px #9b5cff;
     }
 
     @keyframes float {
@@ -107,6 +139,14 @@
       animation: pulse-glow 2.5s ease-in-out infinite;
     }
 
+    body.secret-wars .title {
+      color: #d8efff;
+      text-shadow:
+        0 0 10px #5bc0ff,
+        0 0 28px #9b5cff,
+        0 0 55px rgba(120, 180, 255, 0.55);
+    }
+
     .subtitle {
       font-family: 'Share Tech Mono', monospace;
       font-size: clamp(0.85rem, 2vw, 1.1rem);
@@ -116,9 +156,13 @@
       opacity: 0.85;
     }
 
+    body.secret-wars .subtitle {
+      color: #88c7ff;
+    }
+
     @keyframes pulse-glow {
-      0%, 100% { text-shadow: 0 0 10px #00ff6a, 0 0 25px #00cc55, 0 0 50px rgba(0,255,100,0.4); }
-      50% { text-shadow: 0 0 18px #00ff6a, 0 0 40px #00cc55, 0 0 80px rgba(0,255,100,0.6); }
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
     }
 
     /* Contador */
@@ -141,7 +185,15 @@
         inset 0 0 30px rgba(0, 80, 40, 0.3);
       position: relative;
       overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.8s, border-color 0.8s;
+    }
+
+    body.secret-wars .unit {
+      background: linear-gradient(145deg, rgba(28, 14, 62, 0.88), rgba(11, 18, 44, 0.95));
+      border-color: rgba(120, 195, 255, 0.32);
+      box-shadow:
+        0 0 22px rgba(120, 180, 255, 0.2),
+        inset 0 0 30px rgba(90, 40, 160, 0.35);
     }
 
     .unit::before {
@@ -155,6 +207,10 @@
       animation: shine 4s ease-in-out infinite;
     }
 
+    body.secret-wars .unit::before {
+      background: linear-gradient(90deg, transparent, rgba(130, 210, 255, 0.12), transparent);
+    }
+
     @keyframes shine {
       0%, 100% { left: -100%; }
       50% { left: 100%; }
@@ -162,7 +218,6 @@
 
     .unit:hover {
       transform: translateY(-4px);
-      box-shadow: 0 0 30px rgba(0, 255, 100, 0.35), inset 0 0 30px rgba(0, 80, 40, 0.4);
     }
 
     .number {
@@ -177,10 +232,15 @@
       transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
+    body.secret-wars .number {
+      color: #e6f6ff;
+      text-shadow:
+        0 0 12px #66d9ff,
+        0 0 30px rgba(155, 92, 255, 0.55);
+    }
+
     .number.tick {
       transform: scale(1.12);
-      color: #e0ffe8;
-      text-shadow: 0 0 20px #00ff6a, 0 0 40px #00ff6a;
     }
 
     .label {
@@ -192,6 +252,10 @@
       text-transform: uppercase;
     }
 
+    body.secret-wars .label {
+      color: #7cc4ff;
+    }
+
     .separator {
       font-size: 2.5rem;
       color: #00ff6a;
@@ -199,6 +263,11 @@
       text-shadow: 0 0 15px #00ff6a;
       animation: blink 1s step-end infinite;
       display: none;
+    }
+
+    body.secret-wars .separator {
+      color: #66d9ff;
+      text-shadow: 0 0 15px #66d9ff;
     }
 
     @media (min-width: 700px) {
@@ -209,20 +278,25 @@
       50% { opacity: 0.3; }
     }
 
-    /* Mensaje final */
-    .final-msg {
+    /* Video doom.mp4 a pantalla completa */
+    .video-overlay {
       display: none;
-      font-size: clamp(1.5rem, 5vw, 2.8rem);
-      font-weight: 900;
-      letter-spacing: 0.15em;
-      color: #ff4444;
-      text-shadow: 0 0 20px #ff0000, 0 0 40px rgba(255,0,0,0.6);
-      animation: pulse-red 1s ease-in-out infinite;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: #000;
+      justify-content: center;
+      align-items: center;
     }
 
-    @keyframes pulse-red {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
+    .video-overlay.active {
+      display: flex;
+    }
+
+    .video-overlay video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     /* Footer */
@@ -241,10 +315,18 @@
       line-height: 1.6;
     }
 
+    body.secret-wars .footer {
+      color: #6ea8dc;
+    }
+
     .footer .credit {
       color: #3dcc6e;
       font-size: 0.72rem;
       margin-bottom: 0.15rem;
+    }
+
+    body.secret-wars .footer .credit {
+      color: #95c9ff;
     }
 
     /* Botón de sonido */
@@ -265,8 +347,13 @@
       transition: all 0.2s;
     }
 
+    body.secret-wars .sound-btn {
+      background: rgba(24, 14, 58, 0.85);
+      border-color: rgba(120, 195, 255, 0.45);
+      color: #a8dcff;
+    }
+
     .sound-btn:hover {
-      background: rgba(0, 60, 30, 0.9);
       box-shadow: 0 0 15px rgba(0, 255, 100, 0.3);
     }
 
@@ -283,8 +370,8 @@
   <button class="sound-btn" id="soundBtn">SONIDO ON</button>
 
   <div class="container">
-    <h1 class="title">DOOMSDAY SE ACERCA</h1>
-    <p class="subtitle">Avengers: Doomsday — 18 de diciembre de 2026</p>
+    <h1 class="title" id="title">DOOMSDAY SE ACERCA</h1>
+    <p class="subtitle" id="subtitle">Avengers: Doomsday — 18 de diciembre de 2026</p>
 
     <div class="countdown" id="countdown">
       <div class="unit">
@@ -312,12 +399,15 @@
         <div class="label">Seg</div>
       </div>
     </div>
+  </div>
 
-    <div class="final-msg" id="finalMsg">¡DOOMSDAY HA LLEGADO!</div>
+  <!-- Reproductor a pantalla completa de doom.mp4 -->
+  <div class="video-overlay" id="videoOverlay">
+    <video id="doomVideo" src="doom.mp4" playsinline preload="auto" controls></video>
   </div>
 
   <div class="footer">
-    <div class="credit">CC0 Raphapro900 - V1.0</div>
+    <div class="credit">CC0 Raphapro900 - V1.1</div>
     <div>Fan-made countdown · No afiliado a Marvel Studios</div>
   </div>
 
@@ -326,28 +416,87 @@
   <audio id="clock2" preload="auto" src="Clock_2.mp3"></audio>
 
   <script>
-    // Fecha objetivo: 18 de diciembre de 2026, 05:00 UTC
-    const targetDate = new Date(Date.UTC(2026, 11, 18, 5, 0, 0));
+    const PHASES = {
+      DOOMSDAY: {
+        key: 'doomsday',
+        title: 'DOOMSDAY SE ACERCA',
+        subtitle: 'Avengers: Doomsday — 18 de diciembre de 2026',
+        targetDate: new Date(Date.UTC(2026, 11, 18, 5, 0, 0)),
+        themeClass: null
+      },
+      SECRET_WARS: {
+        key: 'secret-wars',
+        title: 'SECRET WARS SE ACERCA',
+        subtitle: 'Avengers: Secret Wars — 17 de diciembre de 2027',
+        targetDate: new Date(Date.UTC(2027, 11, 17, 5, 0, 0)),
+        themeClass: 'secret-wars'
+      }
+    };
 
+    const titleEl = document.getElementById('title');
+    const subtitleEl = document.getElementById('subtitle');
     const monthsEl = document.getElementById('months');
     const daysEl = document.getElementById('days');
     const hoursEl = document.getElementById('hours');
     const minutesEl = document.getElementById('minutes');
     const secondsEl = document.getElementById('seconds');
-    const finalMsg = document.getElementById('finalMsg');
     const countdown = document.getElementById('countdown');
+    const videoOverlay = document.getElementById('videoOverlay');
+    const doomVideo = document.getElementById('doomVideo');
     const clock1 = document.getElementById('clock1');
     const clock2 = document.getElementById('clock2');
     const soundBtn = document.getElementById('soundBtn');
 
+    let currentPhase = PHASES.DOOMSDAY;
+    let doomVideoStarted = false;
+    let isPlayingVideo = false;
     let soundEnabled = true;
     let lastSecond = -1;
+
+    function applyPhase(phase) {
+      currentPhase = phase;
+      titleEl.textContent = phase.title;
+      subtitleEl.textContent = phase.subtitle;
+      document.title = `${phase.title} — Avengers Countdown`;
+      document.body.classList.toggle('secret-wars', phase.themeClass === 'secret-wars');
+      lastSecond = -1;
+    }
+
+    function startSecretWarsAfterVideo() {
+      isPlayingVideo = false;
+      videoOverlay.classList.remove('active');
+      countdown.style.display = 'flex';
+      applyPhase(PHASES.SECRET_WARS);
+      updateCountdown();
+    }
+
+    function playDoomVideo() {
+      if (doomVideoStarted) return;
+      doomVideoStarted = true;
+      isPlayingVideo = true;
+      countdown.style.display = 'none';
+      videoOverlay.classList.add('active');
+
+      doomVideo.muted = !soundEnabled;
+      doomVideo.currentTime = 0;
+      doomVideo.play().catch(() => {
+        // Si el navegador bloquea autoplay con sonido, reproduce en silencio
+        doomVideo.muted = true;
+        doomVideo.play().catch(() => {});
+      });
+    }
+
+    // Solo cambia a Secret Wars cuando termina TODO el video
+    doomVideo.addEventListener('ended', startSecretWarsAfterVideo);
 
     // Control de sonido
     soundBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       soundBtn.textContent = soundEnabled ? 'SONIDO ON' : 'SONIDO OFF';
       soundBtn.classList.toggle('off', !soundEnabled);
+      if (isPlayingVideo) {
+        doomVideo.muted = !soundEnabled;
+      }
     });
 
     // Crear partículas
@@ -371,31 +520,31 @@
 
     function tickAnimation(el) {
       el.classList.remove('tick');
-      void el.offsetWidth; // force reflow
+      void el.offsetWidth;
       el.classList.add('tick');
       setTimeout(() => el.classList.remove('tick'), 180);
     }
 
     function playTick(second) {
-      if (!soundEnabled) return;
-      // Número impar → Clock_1, par → Clock_2
+      if (!soundEnabled || isPlayingVideo) return;
       const audio = (second % 2 === 1) ? clock1 : clock2;
       audio.currentTime = 0;
-      audio.play().catch(() => {}); // evita error si el navegador bloquea autoplay
+      audio.play().catch(() => {});
     }
 
     function updateCountdown() {
-      const now = new Date();
-      const diff = targetDate - now;
+      if (isPlayingVideo) return;
 
-      if (diff <= 0) {
-        countdown.style.display = 'none';
-        finalMsg.style.display = 'block';
+      const now = new Date();
+      const diff = currentPhase.targetDate - now;
+
+      if (currentPhase.key === 'doomsday' && diff <= 0) {
+        playDoomVideo();
         return;
       }
 
-      // Cálculo de meses / días / horas / min / seg
-      const totalSeconds = Math.floor(diff / 1000);
+      const activeDiff = Math.max(0, currentPhase.targetDate - now);
+      const totalSeconds = Math.floor(activeDiff / 1000);
       const seconds = totalSeconds % 60;
       const totalMinutes = Math.floor(totalSeconds / 60);
       const minutes = totalMinutes % 60;
@@ -403,11 +552,9 @@
       const hours = totalHours % 24;
       const totalDays = Math.floor(totalHours / 24);
 
-      // Aproximación de meses (30.44 días promedio)
       const months = Math.floor(totalDays / 30.44);
       const days = Math.floor(totalDays % 30.44);
 
-      // Actualizar valores
       if (monthsEl.textContent !== pad(months)) {
         monthsEl.textContent = pad(months);
         tickAnimation(monthsEl);
@@ -425,7 +572,6 @@
         tickAnimation(minutesEl);
       }
 
-      // Segundos + sonido
       if (seconds !== lastSecond) {
         secondsEl.textContent = pad(seconds);
         tickAnimation(secondsEl);
@@ -434,9 +580,9 @@
       }
     }
 
-    // Primera actualización inmediata
     updateCountdown();
     setInterval(updateCountdown, 250);
   </script>
 </body>
 </html>
+```
